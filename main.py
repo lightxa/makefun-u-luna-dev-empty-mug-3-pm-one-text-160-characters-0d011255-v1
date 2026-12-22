@@ -1,20 +1,29 @@
-"""One text from an empty desk mug at 3 PM, begging for a refill."""
+"""Paperweight With a Handle.
 
-from pathlib import Path
+Writes one text message from an empty desk mug at 3 PM, begging its
+owner for an afternoon coffee refill, to /output/entry.txt with a
+local output/entry.txt fallback.
+"""
 
-TEXT = "3 PM. Empty since the 9 AM standup, I'm basically a paperweight with a handle now. Coffee refill, please, before the pens move in."
+import os
+
+ENTRY = (
+    "3 PM. Empty since standup, I've been demoted to paperweight with a "
+    "handle and the pens are moving in. Refill me before they sign a lease."
+)
 
 
 def main() -> None:
-    assert 1 <= len(TEXT) <= 160, len(TEXT)
+    text = ENTRY.strip()
+    assert 1 <= len(text) <= 160, len(text)
     try:
-        out = Path("/output/entry.txt")
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(TEXT, encoding="utf-8")
+        os.makedirs("/output", exist_ok=True)
+        with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+            fh.write(text + "\n")
     except OSError:
-        out = Path("output/entry.txt")
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(TEXT, encoding="utf-8")
+        os.makedirs("output", exist_ok=True)
+        with open("output/entry.txt", "w", encoding="utf-8") as fh:
+            fh.write(text + "\n")
 
 
 if __name__ == "__main__":

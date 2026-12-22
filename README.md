@@ -20,7 +20,7 @@ This writes the entry to `/output/entry.txt`, falling back to `output/entry.txt`
 python3 main.py && cat /output/entry.txt 2>/dev/null || cat output/entry.txt
 ```
 
-The text is 130 characters, inside the 160 character limit.
+The text is 137 characters, inside the 160 character limit.
 
 ---
 
